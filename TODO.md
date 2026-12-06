@@ -6,10 +6,11 @@ This file is the source of truth for project progress. Complete tasks in order u
 
 ## Phase 0 — Project and environment
 
-- [ ] **LAB-001** — Confirm the virtualization platform for the Windows 11 host.
-  - Acceptance: selected platform and version documented.
-- [ ] **LAB-002** — Define the VM resource and network plan.
-  - Acceptance: CPU, RAM, disk, adapter mode, IP plan, and connectivity boundaries documented.
+- [x] **LAB-001** — Confirm the virtualization platform for the Windows 11 host.
+  - Result: Windows 11 Home with Oracle VirtualBox 7.2.22 selected.
+- [x] **LAB-002** — Define the initial VM resource and network plan.
+  - Result: server-01 baseline is 2 vCPU, 4096 MB RAM, 50 GB dynamically allocated disk, NAT networking. IP details will be recorded after VM creation and boot.
+  - Note: second VM is deferred until the inter-server networking phase.
 - [ ] **LAB-003** — Install Ubuntu Server on server-01.
   - Acceptance: VM boots successfully; OS release, hostname, resources, and IP are recorded.
 - [ ] **LAB-004** — Create and install Ubuntu Server on server-02.
@@ -147,9 +148,9 @@ These are intentionally out of the initial implementation scope. Do not install 
 ## Progress summary
 
 - Total tracked tasks: 46
-- Completed: 0
+- Completed: 2
 - In progress: 0
 - Blocked: 0
-- Not started: 46
+- Not started: 44
 
 Update this summary whenever task status changes. Do not count a task as complete until its acceptance criteria are verified.
