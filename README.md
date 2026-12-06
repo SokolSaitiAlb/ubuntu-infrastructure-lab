@@ -16,16 +16,30 @@ The lab is developed incrementally. Each task should produce working infrastruct
 - Implement monitoring, backup, restore, and troubleshooting procedures.
 - Practice Git-based change management and, in later stages, CI/CD and container workflows.
 
-## Planned lab architecture
+## Lab architecture
 
 ```text
-Windows 11 Host
-└── Ubuntu virtual machines
-    ├── server-01 — administration, SSH, networking, Nginx
-    └── server-02 — application / deployment target
+Windows 11 Home (Host)
+└── Oracle VirtualBox 7.2.22
+    ├── ubuntu-server-01 — administration, SSH, networking, Nginx
+    └── ubuntu-server-02 — application / deployment target (later phase)
 ```
 
-The hypervisor and VM networking configuration will be documented in `docs/architecture/` and `docs/installation/` once selected and validated.
+### Host and software baseline
+
+| Component | Selected configuration |
+|---|---|
+| Host OS | Windows 11 Home |
+| Hypervisor | Oracle VirtualBox 7.2.22 |
+| Guest OS | Ubuntu Server 26.04.1 LTS (ISO selected; installation pending) |
+| Initial VM | ubuntu-server-01 |
+| Initial VM CPU | 2 vCPU |
+| Initial VM memory | 4096 MB |
+| Initial VM disk | 50 GB, dynamically allocated |
+| Initial VM network | NAT |
+| Git hosting | GitHub |
+
+The initial VM resource allocation is a lab baseline and can be adjusted after installation and performance validation. A second VM will be introduced only when inter-server networking and deployment tasks begin.
 
 ## Repository layout
 
@@ -58,21 +72,7 @@ The hypervisor and VM networking configuration will be documented in `docs/archi
 
 See [TODO.md](TODO.md) for the implementation checklist, task IDs, acceptance criteria, and status.
 
-Suggested task states:
-
-- [ ] Not started
-- [x] Completed and validated
-
-A checked item should have corresponding implementation and/or evidence in the repository.
-
-## Initial environment
-
-- Host OS: Windows 11 Home
-- Target server OS: Ubuntu Server (version to be recorded after installation)
-- Virtualization: to be selected and documented
-- Git hosting: GitHub
-
-Exact VM resources, network mode, Ubuntu release, and tool versions will be recorded after the lab environment is created and tested.
+A checked item means its acceptance criteria have been verified and supporting implementation or evidence is committed.
 
 ## Security
 
