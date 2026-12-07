@@ -21,25 +21,40 @@ The lab is developed incrementally. Each task should produce working infrastruct
 ```text
 Windows 11 Home (Host)
 └── Oracle VirtualBox 7.2.22
-    ├── ubuntu-server-01 — administration, SSH, networking, Nginx
-    └── ubuntu-server-02 — application / deployment target (later phase)
+    └── Ubuntu-Server-DevOps (VM; NAT)
+        ├── Guest hostname: ubuntu-devops
+        ├── SSH: 127.0.0.1:2222 → guest port 22
+        └── Current role: primary administration / lab server
+
+A second Ubuntu VM (server-02) is deferred until inter-server networking
+and deployment tasks begin.
 ```
 
 ### Host and software baseline
 
-| Component | Selected configuration |
+| Component | Verified configuration |
 |---|---|
 | Host OS | Windows 11 Home |
 | Hypervisor | Oracle VirtualBox 7.2.22 |
-| Guest OS | Ubuntu Server 26.04.1 LTS (ISO selected; installation pending) |
-| Initial VM | ubuntu-server-01 |
-| Initial VM CPU | 2 vCPU |
-| Initial VM memory | 4096 MB |
-| Initial VM disk | 50 GB, dynamically allocated |
-| Initial VM network | NAT |
-| Git hosting | GitHub |
+| VM name | Ubuntu-Server-DevOps |
+| Guest OS | Ubuntu Server 26.04.1 LTS |
+| Guest hostname | `ubuntu-devops` |
+| Kernel | `7.0.0-48-generic` |
+| Architecture | x86-64 |
+| VM CPU allocation | 2 vCPU |
+| VM memory allocation | 4096 MB (guest reports approximately 3.3 GiB usable) |
+| Virtual disk | 40 GB, dynamically allocated |
+| Root logical volume / filesystem | 38 GB |
+| Root filesystem free space at baseline capture | 29 GB |
+| Swap | 3.8 GiB |
+| Network mode | NAT |
+| Guest IPv4 | `10.0.2.15/24` |
+| SSH forwarding | Host `127.0.0.1:2222` → guest `10.0.2.15:22` |
+| SSH validation | Successful login from Windows PowerShell |
 
-The initial VM resource allocation is a lab baseline and can be adjusted after installation and performance validation. A second VM will be introduced only when inter-server networking and deployment tasks begin.
+**Resource-plan deviation:** the initial planning checklist specified a 50 GB virtual disk. The VM was provisioned with a 40 GB dynamically allocated disk instead. The actual configuration above is authoritative; the disk was not enlarged. The Ubuntu LVM root logical volume was expanded to use the available partition space.
+
+The guest IPv4 address is assigned within VirtualBox NAT. The host connects through the configured loopback port-forwarding rule; the guest address is not a public address.
 
 ## Repository layout
 
