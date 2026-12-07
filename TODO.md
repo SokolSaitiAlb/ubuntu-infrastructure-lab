@@ -9,10 +9,14 @@ This file is the source of truth for project progress. Complete tasks in order u
 - [x] **LAB-001** — Confirm the virtualization platform for the Windows 11 host.
   - Result: Windows 11 Home with Oracle VirtualBox 7.2.22 selected.
 - [x] **LAB-002** — Define the initial VM resource and network plan.
-  - Result: server-01 baseline is 2 vCPU, 4096 MB RAM, 50 GB dynamically allocated disk, NAT networking. IP details will be recorded after VM creation and boot.
+  - Result: planned server-01 baseline was 2 vCPU, 4096 MB RAM, 50 GB dynamically allocated disk, NAT networking.
+  - Actual provisioned disk is 40 GB; see the measured baseline in [README.md](README.md) and [LAB-003 evidence](evidence/lab-003-baseline.md).
   - Note: second VM is deferred until the inter-server networking phase.
-- [ ] **LAB-003** — Install Ubuntu Server on server-01.
-  - Acceptance: VM boots successfully; OS release, hostname, resources, and IP are recorded.
+- [x] **LAB-003** — Install Ubuntu Server on server-01.
+  - Result: Ubuntu Server 26.04.1 LTS boots successfully in VirtualBox VM `Ubuntu-Server-DevOps`; guest hostname is `ubuntu-devops`.
+  - Verified resources: 2 vCPU, 4096 MB configured RAM, 40 GB dynamically allocated virtual disk, 38 GB root filesystem, 3.8 GiB swap.
+  - Verified network: NAT, guest IPv4 `10.0.2.15/24`; Windows-to-guest SSH login succeeds through `127.0.0.1:2222` → guest port 22.
+  - Evidence: `evidence/lab-003-baseline.md`.
 - [ ] **LAB-004** — Create and install Ubuntu Server on server-02.
   - Acceptance: second VM boots and has a unique hostname and network identity.
 - [ ] **LAB-005** — Document the lab architecture.
@@ -148,9 +152,9 @@ These are intentionally out of the initial implementation scope. Do not install 
 ## Progress summary
 
 - Total tracked tasks: 46
-- Completed: 2
+- Completed: 3
 - In progress: 0
 - Blocked: 0
-- Not started: 44
+- Not started: 43
 
 Update this summary whenever task status changes. Do not count a task as complete until its acceptance criteria are verified.
