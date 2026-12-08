@@ -19,8 +19,10 @@ This file is the source of truth for project progress. Complete tasks in order u
   - Evidence: `evidence/lab-003-baseline.md`.
 - [ ] **LAB-004** — Create and install Ubuntu Server on server-02.
   - Acceptance: second VM boots and has a unique hostname and network identity.
-- [ ] **LAB-005** — Document the lab architecture.
-  - Acceptance: architecture diagram and network flow are saved under `docs/architecture/`.
+- [x] **LAB-005** — Document the lab architecture.
+  - Result: verified Windows 11 / VirtualBox / Ubuntu Server architecture, storage layout, NAT addressing, and SSH port-forwarding flow documented.
+  - Deliverables: `docs/architecture/lab-architecture.md` and `docs/architecture/lab-architecture.svg`.
+  - Evidence: `evidence/lab-005-architecture.md`; host-to-guest TCP and interactive SSH login both verified.
 
 ## Phase 1 — Linux administration
 
@@ -152,9 +154,9 @@ These are intentionally out of the initial implementation scope. Do not install 
 ## Progress summary
 
 - Total tracked tasks: 46
-- Completed: 3
+- Completed: 4
 - In progress: 0
 - Blocked: 0
-- Not started: 43
+- Not started: 42
 
 Update this summary whenever task status changes. Do not count a task as complete until its acceptance criteria are verified.
