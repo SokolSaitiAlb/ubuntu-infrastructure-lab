@@ -56,6 +56,10 @@ and deployment tasks begin.
 
 The guest IPv4 address is assigned within VirtualBox NAT. The host connects through the configured loopback port-forwarding rule; the guest address is not a public address.
 
+## Architecture documentation
+
+The verified single-server topology, host-to-guest SSH flow, storage layout, and network diagram are documented in [the LAB-005 architecture record](docs/architecture/lab-architecture.md), with the [SVG architecture diagram](docs/architecture/lab-architecture.svg) and [validation evidence](evidence/lab-005-architecture.md).
+
 ## Repository layout
 
 | Path | Purpose |
